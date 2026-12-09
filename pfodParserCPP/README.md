@@ -14,7 +14,7 @@ and the
  
 
 pfodWeb.html <strong>Designer</strong> lets you create your own menus, sub-menus, 
-charts, etc and then generate the code. See [pfodDesignerV3 tutorials and examples](https://www.forward.com.au/pfod/pfodDesigner/index.html).  
+charts, etc and then generate the code. See [pfodWeb tutorials and examples](https://www.forward.com.au/pfod/pfodWeb/index.html).  
 Choose the <strong>pfodParserCPP</strong> target for non-Arduino boards.  
 For the pfodParserCPP target the Designer generates the menus and drawings, `main.cpp` and templates for your board's
 serial port and clock, but not the board specific parts, as it does not know your micro or SDK. You need to supply:-  
@@ -25,13 +25,13 @@ serial port and clock, but not the board specific parts, as it does not know you
 * **The project**, your SDK's project or build files, with pfodParserCPP's `src/` and `src/dwgs/` added, and your compiler, to compile and upload.
 
 The **examples/** directory has examples for the following micros, each with a `build.sh`:-  
-* **esp32**, ESP32 (ESP-IDF)
+* **esp32**, ESP32 (ESP-IDF), Serial, BLE (OnOff_BLE, Nordic UART Service, Bluedroid) and HTTP (OnOff_HTTP, WiFi, lwIP)
 * **esp8266**, ESP8266 (ESP8266_RTOS_SDK)
 * **stm32**, STM32 (STM32Cube HAL), built for the STM32F401RE
-* **nrf52**, Nordic nRF52 (nRF5 SDK), built for the nRF52832
-* **nrf54l_bm**, Nordic nRF54L Series (nRF Connect SDK Bare Metal), built for the nRF54L15
+* **nrf52**, Nordic nRF52 (nRF5 SDK), built for the nRF52832, Serial and BLE (OnOff_BLE, Nordic UART Service, S132 SoftDevice)
+* **nrf54l_bm**, Nordic nRF54L Series (nRF Connect SDK Bare Metal), built for the nRF54L15, Serial and BLE (OnOff_BLE, Nordic UART Service, S115 SoftDevice)
 * **zephyr**, any Zephyr RTOS board, built for the nRF52840
-* **rp2040**, Raspberry Pi RP2040 / RP2350 (Pico SDK)
+* **rp2040**, Raspberry Pi RP2040 / RP2350 (Pico SDK), Serial and USB (OnOff_USB, the chip's own USB port), and for the Pico W / Pico 2 W, BLE (OnOff_BLE, BTstack Nordic UART Service) and HTTP (OnOff_HTTP, WiFi, lwIP)
 * **sam**, Microchip SAM (MPLAB Harmony 3), built for the ATSAMD21J18A
 * **pic32**, Microchip PIC32 (MPLAB Harmony 3)
 * **kinetis**, NXP Kinetis K (MCUXpresso SDK 2.x), built for the MK64FN1M0VLL12 (FRDM-K64F)
@@ -118,6 +118,7 @@ and github hosted at [https://github.com/drmpf/pfodWeb_src](https://github.com/d
 
 # How-To
 See [pfodWeb Installation and Tutorials](https://www.forward.com.au/pfod/pfodWeb/index.html)  
+See [pfodWeb UI Designer and Code Generator for Non-Arduino Microprocessors](https://www.forward.com.au/pfod/pfod/pfodWeb/nonArduino/index.html)
 See [pfodParser Examples](https://www.forward.com.au/pfod/index.html)  
 See [pfodDesignerV3 tutorials and examples](https://www.forward.com.au/pfod/pfodDesigner/index.html)  
 See [pfodParser Documentation](https://www.forward.com.au/pfod/pfodParserLibraries/index.html) and the **pfodParser/pfodWeb/docs/pfodParserAI-guide.md** 

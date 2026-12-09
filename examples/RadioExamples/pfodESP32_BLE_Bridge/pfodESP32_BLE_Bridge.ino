@@ -55,7 +55,8 @@ class pfodBLESerial : public Stream, public BLEServerCallbacks, public BLECharac
 };
 volatile size_t pfodBLESerial::rxHead = 0; volatile size_t pfodBLESerial::rxTail = 0;
 volatile uint8_t pfodBLESerial::rxBuffer[BLE_RX_MAX_LENGTH]; const uint8_t pfodBLESerial::pfodEOF[1] = {(uint8_t) - 1};
-const char* pfodBLESerial::pfodCloseConnection = "{!}"; volatile bool pfodBLESerial::connected = false;
+// on disconnect: } closes any message the parser is part way through (ignored if none is open), then {!}
+const char* pfodBLESerial::pfodCloseConnection = "}{!}"; volatile bool pfodBLESerial::connected = false;
 
 #define SERVICE_UUID           "6E400001-B5A3-F393-E0A9-E50E24DCCA9E" // UART service UUID
 #define CHARACTERISTIC_UUID_RX "6E400002-B5A3-F393-E0A9-E50E24DCCA9E"
@@ -231,9 +232,10 @@ void pfodBLESerial:: onConnect(BLEServer* serverPtr) {
 }
 
 void pfodBLESerial::onDisconnect(BLEServer* serverPtr) {
-  // clear parser with -1 and insert {!} incase connection just lost
+  // clear parser with -1 and insert }{!} incase connection just lost
+  // the } closes any msg the parser is part way through, so the {!} is seen
   addReceiveBytes(bleSerial.pfodEOF, sizeof(pfodEOF));
-  addReceiveBytes((const uint8_t*)pfodCloseConnection, sizeof(pfodCloseConnection));
+  addReceiveBytes((const uint8_t*)pfodCloseConnection, strlen(pfodCloseConnection)); // strlen, sizeof would be the pointer size
   connected = false;
 }
 

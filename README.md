@@ -10,7 +10,8 @@ See the README.md files in their respective sub-directories.
 ## pfodWeb Designer
 pfodWeb.html includes a <strong>Designer</strong> that has been optimized for 
 use by AI coding assistants. The Designer that lets you create your own menus, sub-menus, 
-charts, etc and then generate the complete Arduino for your selected board (over 600 variants) or code for your non-Arduino board to compile and upload. See [pfodDesignerV3 tutorials and examples](https://www.forward.com.au/pfod/pfodDesigner/index.html). 
+charts, etc and then generate the complete Arduino for your selected board (over 600 variants) or code for your non-Arduino board to compile and upload.
+ See [pfodWeb tutorials and examples](https://www.forward.com.au/pfod/pfodWeb/index.html). 
 
 
 ## This Library Includes:-
@@ -63,7 +64,7 @@ using the preview/edit features of pfodWeb.  For changes that effect multiple si
 change required and then ask AI to implement it for the all the effected items. 
 
 If you use Claude-in-Chrome or similar, your AI can drive
-the entire interation from creating the json files to loading them into pfodWeb's desinger for you to preview.
+the entire iteration from creating the json files to loading them into pfodWeb's desinger for you to preview.
   Ask claude to save the main dwg at each iteration. This gives you a snapshot of the json files of the design at that stage.
 If you make changes yourself, save the main dwg and point the AI at it to pickup your edits.
 
@@ -110,6 +111,7 @@ This code may be freely used for both private and commercial use
 Provide this copyright is maintained. See pfodWeb/docs/pfodWeb_pfodProxy_License.html for the inherited licenses. 
 
 # Revisions 
+Version 5.1.15 added rp2040 USB pfodParserCPP example   
 Version 5.1.14 reduced memory footprint with pfodWeb V4.1.20   
 Version 5.1.13 added pfodParserCPP library, pfodWeb V4.1.19, pfodCircularLineBuffer: pfodReadCursor is now a struct (pos + totalBytesWritten)   
 Version 5.1.12 ESP_PicoW_pfodWebServer: fixed raw data (getRawDataWriter()) being lost/split arbitrarily between multiple simultaneously-polling pfodWeb clients  

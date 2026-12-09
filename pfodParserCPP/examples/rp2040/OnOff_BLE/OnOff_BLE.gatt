@@ -1,0 +1,11 @@
+// The GATT database for OnOff_BLE, BTstack's example/nordic_spp_le_counter.gatt with the
+// device name DYNAMIC (as in BTstack's mesh_node_demo.gatt), so target_BLE.c's
+// att_read_callback() returns localName from main.cpp, the only place the name is set.
+// CMakeLists.txt compiles it to OnOff_BLE.h (pico_btstack_make_gatt_header).
+PRIMARY_SERVICE, GAP_SERVICE
+CHARACTERISTIC, GAP_DEVICE_NAME, READ | DYNAMIC,
+// GAP Appearance Laptop = 0x0083
+CHARACTERISTIC, GAP_APPEARANCE, READ, 83 00
+
+// the Nordic UART Service, 6E400001-B5A3-F393-E0A9-E50E24DCCA9E
+#import <nordic_spp_service.gatt>
