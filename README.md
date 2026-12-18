@@ -111,7 +111,7 @@ This code may be freely used for both private and commercial use
 Provide this copyright is maintained. See pfodWeb/docs/pfodWeb_pfodProxy_License.html for the inherited licenses. 
 
 # Revisions 
-Version 5.1.15 added rp2040 USB pfodParserCPP example   
+Version 5.1.15 added rp2040 USB pfodParserCPP example, pfodWeb V4.1.22   
 Version 5.1.14 reduced memory footprint with pfodWeb V4.1.20   
 Version 5.1.13 added pfodParserCPP library, pfodWeb V4.1.19, pfodCircularLineBuffer: pfodReadCursor is now a struct (pos + totalBytesWritten)   
 Version 5.1.12 ESP_PicoW_pfodWebServer: fixed raw data (getRawDataWriter()) being lost/split arbitrarily between multiple simultaneously-polling pfodWeb clients  

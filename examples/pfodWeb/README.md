@@ -181,7 +181,7 @@ the whole web GUI itself for a stand-alone, off-line installation:
 
 ```cpp
 static bool useLittleFSToServe_pfodWeb = false;   // set true to serve pfodWeb from LittleFS
-static uint32_t cacheSec = 10*60;                 // browser cache timeout, used only when the above is true
+static uint32_t cacheSec = 7*24*60*60;            // browser cache timeout, used only when the above is true
 ```
 
 To use it:

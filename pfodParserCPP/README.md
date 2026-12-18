@@ -118,7 +118,7 @@ and github hosted at [https://github.com/drmpf/pfodWeb_src](https://github.com/d
 
 # How-To
 See [pfodWeb Installation and Tutorials](https://www.forward.com.au/pfod/pfodWeb/index.html)  
-See [pfodWeb UI Designer and Code Generator for Non-Arduino Microprocessors](https://www.forward.com.au/pfod/pfod/pfodWeb/nonArduino/index.html)
+See [pfodWeb UI Designer and Code Generator for Non-Arduino Microprocessors](https://www.forward.com.au/pfod/pfodWeb/nonArduino/index.html)
 See [pfodParser Examples](https://www.forward.com.au/pfod/index.html)  
 See [pfodDesignerV3 tutorials and examples](https://www.forward.com.au/pfod/pfodDesigner/index.html)  
 See [pfodParser Documentation](https://www.forward.com.au/pfod/pfodParserLibraries/index.html) and the **pfodParser/pfodWeb/docs/pfodParserAI-guide.md** 

@@ -791,6 +791,24 @@ instead of needing a per-drawing route:
 >
 > Read the result label or notice after loading — it names what it skipped,
 > and that is how you catch a reload that quietly kept stale drawings.
+>
+> **After reloading changed drawings, display one in the Dwg Controls Panel
+> before you press Preview Menu.** A reload after a design change usually
+> keeps the drawing names and changes what is in them — different items,
+> different `idxName`s, children added or removed. Going straight from the
+> load to **Preview Menu** can leave the preview working from the previous
+> version's state. The result looks like a broken design: lines or items
+> missing from a drawing, and the console full of
+> `[INDEX_OWNER] idx=N arrived on drawing "_X" but is held by "_Y"`.
+> Nothing is wrong with the files. Open **Create/Edit Dwg**, click a drawing
+> in the list so the panel displays it, then go back and press **Preview
+> Menu**, and the menu shows the drawings as designed.
+>
+> So when the preview looks wrong after a reload, suspect the order of the
+> steps you drove first. Re-check by displaying each drawing alone in the
+> panel, then re-previewing the menu. Do not change the design to work
+> around it, and do not report it as a pfodWeb bug, until that has been
+> done.
 
 ```js
 // The whole design in one press. A zip is binary, so it arms as base64.

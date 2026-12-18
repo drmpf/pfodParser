@@ -50,7 +50,7 @@
 
 static bool useLittleFSToServe_pfodWeb = false; // do no start LittleFS, need to use pfodWeb.html on computer to display drawing
 // cacheSec only used if useLittleFSToServe_pfodWeb = true;
-static uint32_t cacheSec = 10*60;  //seconds = 10mins, if useLittleFSToServe_pfodWeb = true use this to control cache timeout
+static uint32_t cacheSec = 7*24*60*60;  //seconds = 1 week, if useLittleFSToServe_pfodWeb = true use this to control cache timeout
 
 // =================== WiFi settings ===================
 const char *ssid = "xxxxxx";

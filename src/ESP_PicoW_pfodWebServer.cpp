@@ -282,6 +282,52 @@ void pfodWeb_setVersion(const char* version) {
   webParser.setVersion(version);
 }
 
+#ifdef ESP32
+/*
+   Send the file to the current client, in place of server.streamFile(file, contentType).
+   The ESP32 core's streamFile() keeps going after a write fails. If the client stops
+   receiving, e.g. the WiFi drops out or the page is closed, it waits 10 sec for EACH 1360
+   bytes of the rest of the file, up to 27 mins for pfodWeb.html, and nothing else in
+   loop() runs. This one closes the connection at the first write that fails. The
+   Content-Length has been sent, so the browser can tell the file is not complete and
+   pfodWeb.js requests it again.
+   file -- open for reading
+   path -- its name, .gz files are sent with Content-Encoding: gzip
+   contentType -- for the header
+   returns the number of bytes sent, less than file.size() if it was not all sent
+*/
+static size_t sendFile(File &file, const String &path, const String &contentType) {
+  // the same headers as streamFile() sends
+  server.setContentLength(file.size());
+  if (path.endsWith(".gz") && (contentType != "application/x-gzip") && (contentType != "application/octet-stream")) {
+    server.sendHeader("Content-Encoding", "gzip");
+  }
+  server.send(200, contentType, "");
+  server.setContentLength(CONTENT_LENGTH_NOT_SET);
+
+  const size_t BUFFER_SIZE = 1360; // as used by streamFile()
+  uint8_t *buffer = (uint8_t *)malloc(BUFFER_SIZE);
+  if (!buffer) {
+    return 0;
+  }
+  size_t totalSent = 0;
+  while (file.available()) {
+    size_t len = file.read(buffer, BUFFER_SIZE);
+    if (len == 0) {
+      break; // file read failed
+    }
+    size_t sent = server.client().write(buffer, len); // waits up to 10 sec if the client is not receiving
+    totalSent += sent;
+    if (sent < len) {
+      server.client().stop();
+      break;
+    }
+  }
+  free(buffer);
+  return totalSent;
+}
+#endif
+
 /*
    Read the given file from the filesystem and stream it back to the client
    Will try and serve .gz if file not found.
@@ -323,7 +369,12 @@ static bool handleFileRead(String path) {
           debugPtr->println(cacheControlStr);
         }
       }
-      if ((server.streamFile(file, contentType) != file.size()) &&  (!path.startsWith("/favicon.ico"))) {
+#ifdef ESP32
+      size_t bytesSent = sendFile(file, path, contentType);
+#else
+      size_t bytesSent = server.streamFile(file, contentType);
+#endif
+      if ((bytesSent != file.size()) &&  (!path.startsWith("/favicon.ico"))) {
         if (debugPtr) {
           debugPtr->println("Sent less data than expected!");
         }
